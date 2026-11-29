@@ -79,6 +79,18 @@ class FeatureBuilderTest {
                 "Cutoff removed too many nominees: kept " + nomineesAfter + " of " + nomineesBefore);
     }
 
+    @Test
+    void interactionFeaturesAreNonZeroOnlyWhenTheTrophyWasWon() throws IOException {
+        ArrayList<FeatureRow> rows = buildAllRows();
+
+        FeatureRow dembele = find(rows, 2026, "Ousmane Dembélé");
+        double contributions = valueOf(dembele, "goals") + valueOf(dembele, "assists");
+        assertEquals(contributions, valueOf(dembele, "contributions_at_champions_league_winner"));
+
+        // England did not win the 2026 World Cup, so Kane's tournament interaction must be zero.
+        FeatureRow kane = find(rows, 2026, "Harry Kane");
+        assertEquals(0.0, valueOf(kane, "contributions_for_tournament_winner"));
+    }
     private static ArrayList<FeatureRow> buildAllRows() throws IOException {
         ArrayList<StatsEntry> stats = StatsLoader.loadSeasons(Path.of("data", "raw"), SEASONS);
         ArrayList<LabelEntry> labels = LabelLoader.load(Path.of("data", "ballon_dor_labels.csv"));

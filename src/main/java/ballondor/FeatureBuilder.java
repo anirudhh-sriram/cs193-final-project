@@ -11,7 +11,9 @@ public class FeatureBuilder {
     public static final String[] FEATURE_NAMES = {
             "goals", "assists", "minutes",
             "is_forward", "is_midfielder", "is_defender",
-            "club_won_league", "club_won_champions_league", "nation_won_tournament"
+            "club_won_league", "club_won_champions_league", "nation_won_tournament",
+            "contributions_at_league_winner", "contributions_at_champions_league_winner",
+            "contributions_for_tournament_winner"
     };
 
     public static ArrayList<FeatureRow> build(ArrayList<PlayerSeason> players,
@@ -53,11 +55,16 @@ public class FeatureBuilder {
             }
         }
 
+        // Trophies only help a player who was also a standout, so goal contributions are multiplied by each flag.
+        double contributions = stats.goals() + stats.assists();
+
         // The order here must match FEATURE_NAMES.
         return new double[] {
                 stats.goals(), stats.assists(), stats.minutes(),
                 positionFlag(stats, "FW"), positionFlag(stats, "MF"), positionFlag(stats, "DF"),
-                clubWonLeague, clubWonChampionsLeague, nationWonTournament
+                clubWonLeague, clubWonChampionsLeague, nationWonTournament,
+                contributions * clubWonLeague, contributions * clubWonChampionsLeague,
+                contributions * nationWonTournament
         };
     }
 
