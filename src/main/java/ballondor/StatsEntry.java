@@ -21,9 +21,9 @@ public record StatsEntry(
         int nonPenaltyGoals) {
 
     /**
-     * Combines two rows for the same player and season, one per club. Counting stats are added up.
-     * Position, club, league, and age come from the row with more minutes, so the "main" club
-     * is the one where the player spent the most time.
+     * If a player has 2 clubs, it adds up their stats for those two clubs, so that the player
+     * does not have two different stats in the same season. Their 'main' club will be counted
+     * as the one they played more minutes that season.
      */
     public StatsEntry mergedWith(StatsEntry other) {
         StatsEntry main = this;
