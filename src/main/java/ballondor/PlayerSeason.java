@@ -11,4 +11,10 @@ public record PlayerSeason(StatsEntry stats, int rank, int points) {
     public boolean isNominee() {
         return rank != NOT_NOMINATED;
     }
+    public String rankLabel() {
+        if (isNominee()) {
+            return String.valueOf(rank);
+        }
+        return "-";
+    }
 }

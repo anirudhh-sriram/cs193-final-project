@@ -1,6 +1,9 @@
 package ballondor;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -9,10 +12,34 @@ public class Main {
     public static void main(String[] args) throws IOException {
         System.out.println("Loading data...");
         ArrayList<FeatureRow> rows = DataPipeline.loadFeatureRows();
+
+        // The console interface stays the same so the original way of running the program
+        // never changes.
+        if (args.length > 0 && args[0].equals("--web")) {
+            writeWebPage(rows);
+        } else {
+            runConsole(rows);
+        }
+    }
+
+    private static void writeWebPage(ArrayList<FeatureRow> rows) throws IOException {
+        ArrayList<SeasonResult> results = new ArrayList<>();
+        for (int season : SeasonSplit.ALL) {
+            results.add(SeasonAnalyzer.analyze(rows, season));
+        }
+
+        Path page = Path.of("site", "index.html");
+        Files.createDirectories(page.getParent());
+        Files.writeString(page, HtmlReport.build(results), StandardCharsets.UTF_8);
+        System.out.println("Wrote " + page.toAbsolutePath() + " - open it in a browser.");
+    }
+
+    private static void runConsole(ArrayList<FeatureRow> rows) {
         Scanner input = new Scanner(System.in);
 
         System.out.print(prompt());
-        // hasNextLine() automatically ends the loop, which is convenient.
+        // hasNextLine() ends the loop automatically without causing any crashes,
+        // which is more convenient.
         while (input.hasNextLine()) {
             String answer = input.nextLine().trim();
             if (answer.equalsIgnoreCase("q")) {
@@ -22,7 +49,6 @@ public class Main {
             System.out.print(prompt());
         }
     }
-
     private static void showSeason(String answer, ArrayList<FeatureRow> rows) {
         try {
             int season = Integer.parseInt(answer);
