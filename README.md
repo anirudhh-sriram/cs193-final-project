@@ -18,7 +18,7 @@ The program loads CSV files (FBref player stats for the 2017/18 to 2025/26 seaso
 - **Language:** Java
 - **Libraries:** SMILE (machine learning), Apache Commons CSV, JUnit (tests)
 - **Build tool:** Maven
-- **Data:** local CSV files in `data/`: FBref season exports (`data/raw/`), the Ballon d'Or top 30 compiled by hand from Wikipedia, and a trophies table
+- **Data:** local CSV files in `data/`: FBref season exports into `data/raw`, the Ballon d'Or top 30 compiled by hand from Wikipedia, and a trophies table
 
 ## Setup
 
@@ -29,9 +29,9 @@ cd cs193-final-project
 mvn test
 ```
 
-`mvn test` runs the test suite and should end with `BUILD SUCCESS`. It may take a minute.
+`mvn test` runs the test and should end with `BUILD SUCCESS`. It may take a bit of time to finish.
 
-**Using IntelliJ instead:** open the folder, wait for Maven to load, and run `src/main/java/ballondor/Main.java`.
+Using IntelliJ instead: open the folder, wait for Maven to load, and run `src/main/java/ballondor/Main.java`.
 
 ## Usage
 The program has two modes.
