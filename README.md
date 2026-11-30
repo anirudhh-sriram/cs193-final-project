@@ -143,7 +143,7 @@ especially the Champions League.
 
 ## Demo
 
-[Watch the 3-4 minute video walkthrough](https://drive.google.com/file/d/1xTxzmZSkIyCrsIlzydZnrVxySwv6GQag/view?usp=sharing)
+[Watch the video](https://youtu.be/Re5lyo26Sac)
 
 ## Project Documents
 
