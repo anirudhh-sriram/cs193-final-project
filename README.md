@@ -117,8 +117,6 @@ mvn -q compile exec:java -Dexec.args="--web"
 
 Then open `site/index.html`. Pick a season in the dropdown, and click a player's name to see the factors behind their score.
 
-![Web page screenshot](docs/web-page.png)
-
 ## Results
 
 The model is approximately on par with a simple goals-plus-assists baseline. On the final test seasons, which were 2025 and 2026, 
